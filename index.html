@@ -7,56 +7,53 @@
 <meta name="description" content="Project notebook of Amelia-Alexandra Soare: privacy-preserving ML, surrogate models and LLM agents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  a calm research notebook with a playful retro-desktop shell: precise words, honest results
-   IDEA   an old desktop where every project is an open window, written up as a lab-notebook entry
+/* VOICE  a calm research notebook in a simple desktop-window shell: precise words, honest results
+   IDEA   every project is an open window, written up as a lab-notebook entry
    PICTURE the PRISM-VFL system running: three hospital windows send embeddings to one shared model
-   COLOUR sky blue ground, white windows, cobalt ink; one warm pixel strip (red to yellow) as the accent
-   TYPE   Pixelify Sans for names and window titles, DM Sans for reading
+   COLOUR white ground, black ink and frames, burgundy for accents, purple for links and chips
+   TYPE   Space Grotesk for names and window titles, Inter for reading
    LAYOUT hero window + diagram, then featured entries full width, a grid of shorter entries, timeline, contact */
-:root{color-scheme:light dark;
- --sky:light-dark(#cfe3ff,#0b1430);--sky2:light-dark(#eef5ff,#16224a);
- --win:light-dark(#ffffff,#101a3c);--ink:light-dark(#12207a,#dfe6ff);--body:light-dark(#1d2440,#c9d1ee);
- --muted:light-dark(#55608a,#93a0cc);--line:light-dark(#1f3bd1,#7f97ff);--tint:light-dark(#eef2ff,#18244f);
- --hot:#fa500f;--chip:light-dark(#e6ecff,#1d2b5e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+ --sky:#ffffff;--sky2:#ffffff;--win:#ffffff;--ink:#111111;--body:#2a2530;--muted:#6b6472;
+ --line:#111111;--tint:#f7f3f6;--hot:#7d1d3f;--plum:#5a2d82;--chip:#f3ecf6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;color:var(--body);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;
- background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 900px,var(--sky2) 100%);min-height:100vh}
-a{color:var(--line);text-underline-offset:3px}
+body{margin:0;color:var(--body);font:16.5px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip;
+ background:#fff;min-height:100vh}
+a{color:var(--plum);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 img{display:block;max-width:100%;height:auto}
-.px{font-family:"Pixelify Sans","DM Sans",sans-serif}
+.px{font-family:"Space Grotesk","Inter",sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.strip{height:10px;background:linear-gradient(90deg,#e10500 0 20%,#fa500f 20% 40%,#ff8205 40% 60%,#ffaf00 60% 80%,#ffd800 80%)}
+.strip{height:8px;background:linear-gradient(90deg,#111 0 34%,#7d1d3f 34% 67%,#5a2d82 67%)}
 /* windows */
-.w{background:var(--win);border:3px solid var(--line);border-radius:12px;box-shadow:7px 7px 0 var(--line);overflow:hidden}
+.w{background:var(--win);border:2px solid var(--line);border-radius:12px;box-shadow:6px 6px 0 var(--line);overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:3px solid var(--line);background:var(--tint)}
 .dots{display:flex;gap:6px;flex:none}.dots i{width:12px;height:12px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-.bar b{font:500 17px "Pixelify Sans",sans-serif;color:var(--ink);margin:0 auto;padding-right:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots i:nth-child(1){background:#111}.dots i:nth-child(2){background:#7d1d3f}.dots i:nth-child(3){background:#5a2d82}
+.bar b{font:500 17px "Space Grotesk",sans-serif;color:var(--ink);margin:0 auto;padding-right:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pad{padding:clamp(18px,3vw,32px)}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(6px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);border-bottom:1px solid #eee;backdrop-filter:blur(6px)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding-block:12px;flex-wrap:wrap}
-nav .me{font:700 20px "Pixelify Sans",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .me{font:700 20px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
 nav .links{display:flex;gap:6px;flex-wrap:wrap}
-nav .links a{font:500 16px "Pixelify Sans",sans-serif;color:var(--ink);text-decoration:none;padding:8px 12px;border:2px solid transparent;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav .links a{font:500 16px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;padding:8px 12px;border:2px solid transparent;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
 nav .links a:hover{border-color:var(--line);background:var(--win)}
 /* hero */
 .hero{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);padding:clamp(24px,4vw,56px) 0 clamp(36px,5vw,64px)}
-h1{font:700 clamp(38px,5.4vw,58px)/1.02 "Pixelify Sans",sans-serif;color:var(--ink);margin:0 0 10px;text-wrap:balance}
+h1{font:700 clamp(36px,5vw,54px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 10px;text-wrap:balance}
 .role{font-size:19px;color:var(--ink);font-weight:500;margin:0 0 4px}
 .where{color:var(--muted);margin:0 0 18px}
 .lead{margin:0 0 18px;max-width:60ch}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
-.chips li{background:var(--chip);color:var(--ink);font-size:14px;font-weight:500;padding:3px 11px;border-radius:999px}
+.chips li{background:var(--chip);color:var(--plum);font-size:14px;font-weight:500;padding:3px 11px;border-radius:999px}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:9px;background:var(--win);color:var(--ink);font:500 16px "Pixelify Sans",sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:9px;background:var(--win);color:var(--ink);font:500 16px "Space Grotesk",sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff;box-shadow:3px 3px 0 #a33000}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff;box-shadow:3px 3px 0 #111}
 .mail{font-size:14px;color:var(--muted);margin-top:10px}
 .status{margin-top:22px;padding:12px 16px;border:2px dashed var(--line);border-radius:10px;font-size:15px}
 .status strong{color:var(--ink)}
@@ -64,21 +61,21 @@ h1{font:700 clamp(38px,5.4vw,58px)/1.02 "Pixelify Sans",sans-serif;color:var(--i
 .cap{font-size:14px;color:var(--muted);padding:0 clamp(18px,3vw,32px) 18px;margin:0}
 /* sections */
 .sec{padding:clamp(28px,4vw,56px) 0}
-h2{font:700 clamp(32px,4vw,44px)/1.05 "Pixelify Sans",sans-serif;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+h2{font:700 clamp(32px,4vw,44px)/1.05 "Space Grotesk",sans-serif;color:var(--ink);margin:0 0 8px;text-wrap:balance}
 .sub{margin:0 0 28px;color:var(--muted);max-width:66ch}
 .entries{display:grid;gap:40px}
 .entry .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .entry .grid.wide{grid-template-columns:minmax(0,1fr)}.entry .wide .shot{border-left:0;border-top:3px solid var(--line)}
 .entry .shot{background:var(--tint);border-left:3px solid var(--line);display:flex;align-items:center;justify-content:center;padding:18px}
 .entry .shot img{border-radius:6px;background:#fff}
-h3{font:700 clamp(24px,2.6vw,32px)/1.08 "Pixelify Sans",sans-serif;color:var(--ink);margin:0 0 6px;text-wrap:balance}
+h3{font:700 clamp(24px,2.6vw,32px)/1.08 "Space Grotesk",sans-serif;color:var(--ink);margin:0 0 6px;text-wrap:balance}
 .meta{color:var(--muted);font-size:15px;margin:0 0 16px}
 dl.log{margin:0;display:grid;gap:12px}
-dl.log dt{font:500 16px "Pixelify Sans",sans-serif;color:var(--hot)}
+dl.log dt{font:500 16px "Space Grotesk",sans-serif;color:var(--hot)}
 dl.log dd{margin:0;max-width:72ch}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
 .nums div{border:2px solid var(--line);border-radius:9px;padding:10px 12px}
-.nums b{display:block;font:700 26px/1.1 "Pixelify Sans",sans-serif;color:var(--ink)}
+.nums b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
 .nums span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
 .foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:18px}
 .foot a{font-weight:500}
@@ -98,7 +95,7 @@ dl.log dd{margin:0;max-width:72ch}
 .tl .node{position:relative}.tl .node::before{content:"";position:absolute;left:8px;top:6px;width:12px;height:12px;background:var(--hot);outline:3px solid var(--win);box-shadow:0 0 0 5px var(--line)}
 .tl .node::after{content:"";position:absolute;left:13px;top:24px;bottom:-22px;width:3px;background:var(--line)}
 .tl li:last-child .node::after{display:none}
-.tl h4{margin:0;font:700 19px/1.2 "Pixelify Sans",sans-serif;color:var(--ink)}
+.tl h4{margin:0;font:700 19px/1.2 "Space Grotesk",sans-serif;color:var(--ink)}
 .tl p{margin:4px 0 0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 footer{padding:20px 0 40px;color:var(--muted);font-size:14px}
@@ -143,7 +140,7 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:14px}
     <svg viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
      <defs>
       <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern>
-      <g id="hosp"><rect x="-58" y="-34" width="116" height="68" rx="7" fill="var(--win)" stroke="var(--line)" stroke-width="3"/><rect x="-58" y="-34" width="116" height="16" rx="7" fill="var(--tint)" stroke="var(--line)" stroke-width="3"/><rect x="-8" y="-6" width="16" height="16" fill="#e10500"/><rect x="-14" y="0" width="28" height="4" fill="#e10500"/><rect x="-2" y="-12" width="4" height="28" fill="#e10500"/></g>
+      <g id="hosp"><rect x="-58" y="-34" width="116" height="68" rx="7" fill="var(--win)" stroke="var(--line)" stroke-width="3"/><rect x="-58" y="-34" width="116" height="16" rx="7" fill="var(--tint)" stroke="var(--line)" stroke-width="3"/><rect x="-8" y="-6" width="16" height="16" fill="#7d1d3f"/><rect x="-14" y="0" width="28" height="4" fill="#7d1d3f"/><rect x="-2" y="-12" width="4" height="28" fill="#7d1d3f"/></g>
      </defs>
      <rect width="560" height="380" fill="url(#grid)" style="color:var(--ink)"/>
      <g fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="5 6">
@@ -153,23 +150,23 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:14px}
       <path d="M392 190 C 430 190 430 80 470 80"/><path d="M392 190 L 470 190"/><path d="M392 190 C 430 190 430 300 470 300"/>
      </g>
      <use href="#hosp" x="80" y="70"/><use href="#hosp" x="80" y="190"/><use href="#hosp" x="80" y="310"/>
-     <g font-family="DM Sans" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="500">
+     <g font-family="Inter" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="500">
       <text x="80" y="122">vitals</text><text x="80" y="242">lab results</text><text x="80" y="362">diagnoses</text>
      </g>
      <rect x="268" y="128" width="124" height="124" rx="10" fill="var(--win)" stroke="var(--line)" stroke-width="3"/>
-     <g fill="#fa500f"><rect x="286" y="150" width="22" height="22"/><rect x="319" y="150" width="22" height="22" fill="#ff8205"/><rect x="352" y="150" width="22" height="22" fill="#ffaf00"/><rect x="286" y="183" width="22" height="22" fill="#ff8205"/><rect x="319" y="183" width="22" height="22" fill="#ffd800"/><rect x="352" y="183" width="22" height="22" fill="#e10500"/></g>
-     <text x="330" y="236" text-anchor="middle" font-family="Pixelify Sans" font-size="17" fill="var(--ink)">MMoE</text>
-     <g font-family="Pixelify Sans" font-size="16" fill="var(--ink)">
+     <g fill="#7d1d3f"><rect x="286" y="150" width="22" height="22"/><rect x="319" y="150" width="22" height="22" fill="#a8496c"/><rect x="352" y="150" width="22" height="22" fill="#5a2d82"/><rect x="286" y="183" width="22" height="22" fill="#a8496c"/><rect x="319" y="183" width="22" height="22" fill="#8e64b4"/><rect x="352" y="183" width="22" height="22" fill="#7d1d3f"/></g>
+     <text x="330" y="236" text-anchor="middle" font-family="Space Grotesk" font-size="17" fill="var(--ink)">MMoE</text>
+     <g font-family="Space Grotesk" font-size="16" fill="var(--ink)">
       <rect x="470" y="64" width="80" height="32" rx="6" fill="var(--chip)"/><text x="510" y="85" text-anchor="middle">mortality</text>
       <rect x="470" y="174" width="80" height="32" rx="6" fill="var(--chip)"/><text x="510" y="195" text-anchor="middle">decomp.</text>
       <rect x="470" y="284" width="80" height="32" rx="6" fill="var(--chip)"/><text x="510" y="305" text-anchor="middle">phenotype</text>
      </g>
      <g class="pk">
-      <rect width="10" height="10" x="-5" y="-5" fill="#fa500f"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></rect>
-      <rect width="10" height="10" x="-5" y="-5" fill="#ffaf00"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></rect>
-      <rect width="10" height="10" x="-5" y="-5" fill="#e10500"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></rect>
+      <rect width="10" height="10" x="-5" y="-5" fill="#7d1d3f"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></rect>
+      <rect width="10" height="10" x="-5" y="-5" fill="#5a2d82"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></rect>
+      <rect width="10" height="10" x="-5" y="-5" fill="#7d1d3f"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></rect>
      </g>
-     <text x="203" y="178" text-anchor="middle" font-family="DM Sans" font-size="12" fill="var(--muted)">noised embeddings</text>
+     <text x="203" y="178" text-anchor="middle" font-family="Inter" font-size="12" fill="var(--muted)">noised embeddings</text>
     </svg>
    </div>
    <p class="cap">Raw records never leave a hospital. Each site encodes its own features; only differentially private embeddings travel to the shared model.</p>
@@ -264,11 +261,11 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:14px}
      </div>
      <div class="shot">
       <svg viewBox="0 0 320 300" width="100%" style="max-width:420px" role="img" aria-label="Agent flow: email in, triage, then draft reply and human review; or log it.">
-       <g font-family="Pixelify Sans" font-size="15" fill="var(--ink)" text-anchor="middle">
+       <g font-family="Space Grotesk" font-size="15" fill="var(--ink)" text-anchor="middle">
         <g fill="var(--win)" stroke="var(--line)" stroke-width="2.5">
          <rect x="110" y="10" width="100" height="36" rx="7"/><rect x="110" y="78" width="100" height="36" rx="7"/>
          <rect x="20" y="150" width="110" height="36" rx="7"/><rect x="190" y="150" width="110" height="36" rx="7"/>
-         <rect x="20" y="222" width="110" height="36" rx="7" fill="#fa500f" stroke="#fa500f"/>
+         <rect x="20" y="222" width="110" height="36" rx="7" fill="#7d1d3f" stroke="#7d1d3f"/>
         </g>
         <g fill="none" stroke="var(--line)" stroke-width="2.5"><path d="M160 46v32M140 114l-55 36M180 114l55 36M75 186v36"/></g>
         <text x="160" y="33">email in</text><text x="160" y="101">triage</text><text x="75" y="173">draft reply</text><text x="245" y="173">log it</text>
@@ -348,13 +345,12 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:14px}
   </div>
  </section>
 </main>
-<footer><div class="wrap">Built with Claude Code · figures from my own papers, reports and posters · the demand sparkline is illustrative.</div></footer>
 <div class="strip" aria-hidden="true"></div>
 <script>
 {
  const g=document.getElementById('spark');
  if(g){let x=10,out='';const vals=[0,0,3,0,1,0,0,5,0,0,2,0,0,0,4,1,0,0,0,6,0,2,0,0,3,0,0,1,0,0,5,0,0,0,2,0,4,0];
-  const w=280/vals.length;vals.forEach((v,i)=>{const h=v?v*17:3;out+=`<rect x="${10+i*w}" y="${125-h}" width="${w-2}" height="${h}" fill="${v?'#fa500f':'var(--line)'}" opacity="${v?1:.45}"/>`});g.innerHTML=out}
+  const w=280/vals.length;vals.forEach((v,i)=>{const h=v?v*17:3;out+=`<rect x="${10+i*w}" y="${125-h}" width="${w-2}" height="${h}" fill="${v?'#7d1d3f':'var(--line)'}" opacity="${v?1:.45}"/>`});g.innerHTML=out}
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('animateMotion').forEach(a=>a.remove());document.querySelectorAll('.pk').forEach(p=>p.remove())}
 }
 </script>
